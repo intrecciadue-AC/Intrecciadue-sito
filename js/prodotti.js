@@ -137,13 +137,12 @@ window.CATALOGO = {
       misure: [ { nome: "" } ], tinta: ["#EAF0E3", "#2F5A3E"] },
     /* Ghirlande: pezzi già pronti, come in foto (niente scelta del colore).
        - "pronta: true": compare "Disponibilità limitata", senza numeri.
-       - quando un tipo finisce, aggiungere "esaurita: true": compare "Esaurita" e non si può più ordinare. */
+       - quando un tipo finisce si toglie dall'elenco (la foto resta in img/ se torna disponibile).
+         In alternativa "esaurita: true" lo lascia visibile con la scritta "Esaurita". */
     { id: "natale-ghirlanda", nome: "Ghirlanda renna",                 categoria: "natale", foto: "img/natale-ghirlanda.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#F1E2D2", "#7A5236"] },
     { id: "natale-ghirlanda-bianca-bordeaux",   nome: "Ghirlanda bianca e bordeaux",    categoria: "natale", foto: "img/natale-ghirlanda-bianca-bordeaux.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#6E1F2E"] },
-    { id: "natale-ghirlanda-pon-pon",           nome: "Ghirlanda bianca con pon pon",   categoria: "natale", foto: "img/natale-ghirlanda-pon-pon.jpg", coloreFisso: true, pronta: true, esaurita: true,
-      misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#B0263A"] },
     { id: "natale-ghirlanda-intrecciata",       nome: "Ghirlanda rossa e verde",        categoria: "natale", foto: "img/natale-ghirlanda-intrecciata.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#B0263A", "#3F6B45"] },
     { id: "natale-ghirlanda-verde-bordo-rosso", nome: "Ghirlanda verde con bordo rosso", categoria: "natale", foto: "img/natale-ghirlanda-verde-bordo-rosso.jpg", coloreFisso: true, pronta: true,
