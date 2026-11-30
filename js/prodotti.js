@@ -155,6 +155,8 @@ window.CATALOGO = {
       misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#6B4A33"] },
     { id: "natale-ghirlanda-bordeaux",          nome: "Ghirlanda bordeaux con campanelle", categoria: "natale", foto: "img/natale-ghirlanda-bordeaux.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#F4E3E3", "#6E1F2E"] },
+    { id: "natale-ghirlanda-bordeaux-bianca",   nome: "Ghirlanda bordeaux e bianca",    categoria: "natale", foto: "img/natale-ghirlanda-bordeaux-bianca.jpg", coloreFisso: true, pronta: true,
+      misure: [ { nome: "" } ], tinta: ["#F4E3E3", "#6E1F2E"] },
     { id: "natale-ghirlanda-rossa-fiocco",      nome: "Ghirlanda rossa con fiocco di neve", categoria: "natale", foto: "img/natale-ghirlanda-rossa-fiocco-di-neve.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#B0263A"] },
     { id: "natale-ghirlanda-rossa-campanella",  nome: "Ghirlanda rossa con campanella", categoria: "natale", foto: "img/natale-ghirlanda-rossa-campanella.jpg", coloreFisso: true, pronta: true,
