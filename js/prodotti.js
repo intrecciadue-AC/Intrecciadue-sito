@@ -143,7 +143,7 @@ window.CATALOGO = {
       misure: [ { nome: "" } ], tinta: ["#F1E2D2", "#7A5236"] },
     { id: "natale-ghirlanda-bianca-bordeaux",   nome: "Ghirlanda bianca e bordeaux",    categoria: "natale", foto: "img/natale-ghirlanda-bianca-bordeaux.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#6E1F2E"] },
-    { id: "natale-ghirlanda-intrecciata",       nome: "Ghirlanda rossa e verde",        categoria: "natale", foto: "img/natale-ghirlanda-intrecciata.jpg", coloreFisso: true, pronta: true,
+    { id: "natale-ghirlanda-intrecciata",       nome: "Ghirlanda rossa e verde",        categoria: "natale", foto: "img/natale-ghirlanda-rossa-verde.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#B0263A", "#3F6B45"] },
     { id: "natale-ghirlanda-verde-bordo-rosso", nome: "Ghirlanda verde con bordo rosso", categoria: "natale", foto: "img/natale-ghirlanda-verde-bordo-rosso.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#3F6B45", "#B0263A"] },
