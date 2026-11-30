@@ -22,15 +22,13 @@
     return interno + (conScopri ? `<span class="scopri">Scegli e personalizza</span>` : "");
   }
   const SOVRAPPREZZO = `<small>con sovrapprezzo</small>`;
-  /* Pezzi già pronti con quantità limitata ("disponibili" in prodotti.js) */
-  const limitato = (p) => typeof p.disponibili === "number";
-  const esaurito = (p) => limitato(p) && p.disponibili <= 0;
+  /* Pezzi già pronti ("pronta: true" in prodotti.js): niente numeri, solo "disponibilità limitata".
+     Quando un tipo finisce si aggiunge "esaurita: true" e diventa non ordinabile. */
+  const limitato = (p) => p.pronta === true;
+  const esaurito = (p) => limitato(p) && p.esaurita === true;
   function testoDisponibili(p) {
     if (!limitato(p)) return "";
-    if (p.disponibili <= 0) return "Esaurita";
-    if (p.disponibili === 1) return "Ultima disponibile";
-    if (p.disponibili <= 3) return `Ultime ${p.disponibili}`;
-    return `${p.disponibili} disponibili`;
+    return esaurito(p) ? "Esaurita" : "Disponibilità limitata";
   }
 
   /* ---------- Vetrina ---------- */
@@ -251,7 +249,7 @@
   $("#schedaOpzioni").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-q]");
     if (!b) return;
-    const massimo = prodottoAperto && limitato(prodottoAperto) ? Math.max(1, prodottoAperto.disponibili) : 99;
+    const massimo = 99;
     quantitaScheda = Math.max(1, Math.min(massimo, quantitaScheda + (b.dataset.q === "piu" ? 1 : -1)));
     $("#quantitaScheda").textContent = quantitaScheda;
   });
@@ -276,7 +274,6 @@
     const chiave = p.id + "|" + s.dettagli.join("|");
     const esistente = carrello.find((v) => v.chiave === chiave);
     if (esistente) esistente.quantita += quantitaScheda;
-    if (esistente && limitato(p)) esistente.quantita = Math.min(esistente.quantita, p.disponibili);
     if (!esistente) carrello.push({ chiave, id: p.id, nome: p.nome, dettagli: s.dettagli, quantita: quantitaScheda });
     salvaCarrello();
     disegnaCarrello(true);
@@ -327,7 +324,7 @@
     if (!b) return;
     const v = carrello[+b.dataset.i];
     const prodottoRiga = C.prodotti.find((x) => x.id === v.id);
-    if (b.dataset.azione === "piu" && !(prodottoRiga && limitato(prodottoRiga) && v.quantita >= prodottoRiga.disponibili)) v.quantita++;
+    if (b.dataset.azione === "piu" && !(prodottoRiga && esaurito(prodottoRiga))) v.quantita++;
     if (b.dataset.azione === "meno") v.quantita--;
     if (b.dataset.azione === "togli" || v.quantita < 1) carrello.splice(+b.dataset.i, 1);
     salvaCarrello();
