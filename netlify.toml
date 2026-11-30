@@ -14,15 +14,3 @@
   for = "/s.gif"
   [headers.values]
     Cache-Control = "no-store"
-
-# Catalogo in PDF: link breve /catalogo e nessuna copia vecchia in memoria,
-# così chi apre il link vede sempre l'ultima versione caricata
-[[redirects]]
-  from = "/catalogo"
-  to = "/catalogo.pdf"
-  status = 200
-
-[[headers]]
-  for = "/catalogo.pdf"
-  [headers.values]
-    Cache-Control = "no-cache"
