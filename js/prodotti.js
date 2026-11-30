@@ -90,8 +90,9 @@ window.CATALOGO = {
       tinta: ["#F1E9DD", "#C9A989"] },
     { id: "sfoglia",    nome: "Sfoglia Bag",    categoria: "borse", foto: "img/sfoglia.jpg", personalizzabile: true,
       misure: [ { nome: "Taglia unica" } ],
-      /* cordini disponibili solo in questi colori */
-      coloriSolo: [ { nome: "Marrone", hex: "#6B4A33" }, { nome: "Blu brillantinato", hex: "#1F2A4D" }, { nome: "Verde brillantinato", hex: "#2F5A3E" } ],
+      /* cordini disponibili solo in questi colori.
+         Bordeaux: c'è solo la borsa già pronta della foto; togliere questa voce quando è venduta */
+      coloriSolo: [ { nome: "Bordeaux · pronta, come in foto", hex: "#5E2430" }, { nome: "Marrone", hex: "#6B4A33" }, { nome: "Blu brillantinato", hex: "#1F2A4D" }, { nome: "Verde brillantinato", hex: "#2F5A3E" } ],
       tinta: ["#F2DADF", "#5E2430"] },
 
     { id: "laccio-polso",     nome: "Laccio da polso",               categoria: "telefono", foto: "img/laccio-polso.jpg",
