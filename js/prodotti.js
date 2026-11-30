@@ -56,6 +56,7 @@ window.CATALOGO = {
      - misure: elenco delle varianti (misure)
      - personalizzabile: true = mostra materiale ed extra (solo borse)
      - coloriExtra (facoltativo): colori in più disponibili solo per quel prodotto
+     - coloriSolo (facoltativo): gli unici colori disponibili per quel prodotto (al posto di quelli soliti)
      - tinta: i due colori dello sfondo provvisorio finché non c'è la foto */
   prodotti: [
     { id: "confetto",   nome: "Confetto Bag",   categoria: "borse", foto: "img/confetto.jpg", personalizzabile: true,
@@ -87,6 +88,11 @@ window.CATALOGO = {
       /* colori in più solo per questa borsa */
       coloriExtra: [ { nome: "Verde", hex: "#3F6B45" }, { nome: "Blu", hex: "#1F3A68" } ],
       tinta: ["#F1E9DD", "#C9A989"] },
+    { id: "sfoglia",    nome: "Sfoglia Bag",    categoria: "borse", foto: "img/sfoglia.jpg", personalizzabile: true,
+      misure: [ { nome: "Taglia unica" } ],
+      /* cordini disponibili solo in questi colori */
+      coloriSolo: [ { nome: "Marrone", hex: "#6B4A33" }, { nome: "Blu brillantinato", hex: "#1F2A4D" }, { nome: "Verde brillantinato", hex: "#2F5A3E" } ],
+      tinta: ["#F2DADF", "#5E2430"] },
 
     { id: "laccio-polso",     nome: "Laccio da polso",               categoria: "telefono", foto: "img/laccio-polso.jpg",
       misure: [ { nome: "" } ],  tinta: ["#F4E6E6", "#E9B7BD"] },

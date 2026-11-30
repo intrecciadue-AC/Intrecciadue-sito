@@ -186,6 +186,7 @@
   }
   /* Colori della scheda aperta: per i regali di Natale si aggiungono rosso, verde e bianco */
   function coloriDi(p) {
+    if (p && p.coloriSolo) return p.coloriSolo;
     const base = p && p.coloriNatale ? [...C.colori, ...(C.coloriNatale || [])] : C.colori;
     return p && p.coloriExtra ? [...base, ...p.coloriExtra] : base;
   }
@@ -193,12 +194,12 @@
     const elenco = coloriDi(prodottoAperto);
     return `<div class="campioni">${elenco.map((c, i) => `
       <label class="campione" title="${c.nome}"><input type="radio" name="${nome}" value="${c.nome}" ${nome === "colore" && i === 0 ? "checked" : ""} aria-label="${c.nome}"><span style="--col:${c.hex}"></span></label>`).join("")}</div>
-      ${nome === "colore" ? `<p class="nome-colore" id="nomeColore">${C.colori[0].nome}</p>` : ""}`;
+      ${nome === "colore" ? `<p class="nome-colore" id="nomeColore">${elenco[0].nome}</p>` : ""}`;
   }
   function sceltaCorrente() {
     const p = prodottoAperto;
     const misura = p.misure[+(($('input[name="misura"]:checked', scheda) || {}).value || 0)];
-    const colore = ($('input[name="colore"]:checked', scheda) || {}).value || C.colori[0].nome;
+    const colore = ($('input[name="colore"]:checked', scheda) || {}).value || coloriDi(p)[0].nome;
     let sovrapprezzo = false;
     const dettagli = [];
     if (misura.nome) dettagli.push(misura.nome);
