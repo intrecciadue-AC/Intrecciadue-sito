@@ -55,6 +55,8 @@ window.CATALOGO = {
   /* Prodotti
      - misure: elenco delle varianti (misure)
      - personalizzabile: true = mostra materiale ed extra (solo borse)
+     - bicolore: true = (senza personalizzabile) mostra solo l'opzione bicolore con il secondo colore
+     - descrizione (facoltativa): frase mostrata nella scheda del prodotto
      - coloriExtra (facoltativo): colori in più disponibili solo per quel prodotto
      - coloriSolo (facoltativo): gli unici colori disponibili per quel prodotto (al posto di quelli soliti)
      - tinta: i due colori dello sfondo provvisorio finché non c'è la foto */
@@ -101,8 +103,9 @@ window.CATALOGO = {
       misure: [ { nome: "" } ],  tinta: ["#EEE6DB", "#A9C8E0"] },
     { id: "laccio-cordino",   nome: "Laccio da collo in cordino",    categoria: "telefono", foto: "img/laccio-cordino.jpg",
       misure: [ { nome: "" } ],  tinta: ["#F1E4DA", "#8A3A55"] },
-    { id: "porta-tablet",     nome: "Porta tablet",                  categoria: "telefono", foto: "img/porta-tablet.jpg",
-      misure: [ { nome: "" } ], tinta: ["#ECE3D6", "#5B7896"] },
+    { id: "porta-tablet",     nome: "Porta tablet",                  categoria: "telefono", foto: "img/porta-tablet-2.jpg", bicolore: true,
+      descrizione: "Perfetto anche come custodia per agenda o libro. In foto nei colori bianco e tortora.",
+      misure: [ { nome: "25 x 28 cm" } ], tinta: ["#ECE3D6", "#5B7896"] },
     { id: "porta-iqos",       nome: "Porta Iqos",                    categoria: "telefono", foto: "img/porta-iqos.jpg",
       misure: [ { nome: "" } ], tinta: ["#F2E8DF", "#7A5236"] },
     { id: "porta-airpods",    nome: "Porta AirPods",                 categoria: "telefono", foto: "img/porta-airpods.jpg",

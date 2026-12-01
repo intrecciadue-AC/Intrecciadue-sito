@@ -147,7 +147,7 @@
     $("#schedaCategoria").textContent = cat ? cat.nome : "";
     $("#schedaTitolo").textContent = p.nome;
 
-    let html = "";
+    let html = p.descrizione ? `<p class="scheda-descrizione">${sicuro(p.descrizione)}</p>` : "";
     if (p.misure.length > 1 || p.misure[0].nome) {
       html += gruppo("Misura", `<div class="scelte">${p.misure.map((m, i) => `
         <label class="scelta"><input type="radio" name="misura" value="${i}" ${i === 0 ? "checked" : ""}><span>${sicuro(m.nome)}</span></label>`).join("")}</div>`);
@@ -163,6 +163,13 @@
         <label class="scelta"><input type="checkbox" name="extra" value="${x.id}"><span>${x.nome}${x.sovrapprezzo ? " " + SOVRAPPREZZO : ""}</span></label>`).join("")}</div>
         <div id="secondoColore" hidden><p class="nome-colore" style="margin-top:14px">Secondo colore</p>${campioni("colore2")}</div>
         <input type="text" class="campo-testo" id="testoIniziali" maxlength="4" placeholder="Quali iniziali? (es. C.A.)" hidden>`);
+    }
+    else if (p.bicolore) {
+      /* solo l'opzione bicolore (es. porta tablet), senza materiale né altri extra */
+      const x = C.extra.find((e) => e.id === "bicolor");
+      html += gruppo("Dettagli", `<div class="scelte">
+        <label class="scelta"><input type="checkbox" name="extra" value="bicolor"><span>Bicolore${x.sovrapprezzo ? " " + SOVRAPPREZZO : ""}</span></label></div>
+        <div id="secondoColore" hidden><p class="nome-colore" style="margin-top:14px">Secondo colore</p>${campioni("colore2")}</div>`);
     }
     if (p.domanda) {
       html += gruppo("Dettagli", `<input type="text" class="campo-testo" id="testoDomanda" maxlength="80" placeholder="${sicuro(p.domanda)}">`);
@@ -202,8 +209,9 @@
     const dettagli = [];
     if (misura.nome) dettagli.push(misura.nome);
     dettagli.push(p.coloreFisso ? "Come in foto" : "Colore: " + colore);
-    if (p.personalizzabile) {
-      if (p.soloPelle) dettagli.push("Pelle");
+    if (p.personalizzabile || p.bicolore) {
+      if (!p.personalizzabile) {}
+      else if (p.soloPelle) dettagli.push("Pelle");
       else {
         const mat = C.materiali[+(($('input[name="materiale"]:checked', scheda) || {}).value || 0)];
         if (mat.sovrapprezzo) { sovrapprezzo = true; dettagli.push(mat.nome); }

@@ -579,3 +579,6 @@ section > * { max-width: var(--larghezza); margin-inline: auto; }
 .da-completare { background: #FFE9A8; color: #5A3B00; padding: 1px 6px; border-radius: 6px; font-style: normal; }
 .avviso-bozza { background: #FFF4D6; border: 1px solid #E9C979; border-radius: 16px; padding: 16px 20px; font-size: .92rem; margin-bottom: 36px; }
 .torna { display: inline-block; margin-top: 50px; }
+
+/* Descrizione breve nella scheda prodotto */
+.scheda-descrizione { margin: 0 0 18px; font-style: italic; color: var(--testo-tenue, #6b5a52); }
