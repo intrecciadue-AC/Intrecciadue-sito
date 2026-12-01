@@ -80,7 +80,7 @@ window.CATALOGO = {
     { id: "amarena",    nome: "Amarena Bag",    categoria: "borse", foto: "img/amarena.jpg", personalizzabile: true,
       misure: [ { nome: "28 cm" } ],
       tinta: ["#F2DADF", "#6E1F2E"] },
-    { id: "confetto-pelle", nome: "Confetto in pelle", categoria: "borse", foto: "img/confetto-pelle.jpg", personalizzabile: true, soloPelle: true,
+    { id: "confetto-pelle", nome: "Confetto in pelle", categoria: "borse", foto: "img/confetto-pelle-2.jpg", personalizzabile: true, soloPelle: true,
       misure: [ { nome: "24 cm" } ],
       tinta: ["#EFE2D6", "#8A5A44"] },
     { id: "mezzaluna",  nome: "Mezzaluna Bag",  categoria: "borse", foto: "img/mezzaluna.jpg", personalizzabile: true,
