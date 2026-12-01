@@ -348,7 +348,9 @@ section > * { max-width: var(--larghezza); margin-inline: auto; }
 .evento-nota { text-align: center; margin-top: 32px; color: var(--testo-tenue); }
 
 /* ---------- Recensioni ---------- */
-.recensioni-griglia { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
+.recensioni-griglia { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
+.recensioni-griglia .recensione { flex: 0 1 320px; }
+.recensioni-griglia .recensioni-invito { flex: 0 1 560px; margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
 .recensione { background: var(--crema); border-radius: var(--raggio); overflow: hidden; box-shadow: 0 1px 0 var(--linea); }
 .recensione img { aspect-ratio: 1; object-fit: cover; width: 100%; }
 .recensione-testo { padding: 22px 24px 26px; }

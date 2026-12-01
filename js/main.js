@@ -106,20 +106,19 @@
 
   /* ---------- Recensioni ---------- */
   const rec = window.RECENSIONI || [];
-  $("#recensioniGriglia").innerHTML = rec.length
-    ? rec.map((r, i) => `
-      <article class="recensione rivela" style="--ritardo:${(i % 3) * 0.1}s">
-        ${r.foto ? `<img src="${sicuro(r.foto)}" alt="${sicuro(r.prodotto || "")} di ${sicuro(r.nome)}" loading="lazy">` : ""}
-        <div class="recensione-testo">
-          <blockquote>«${sicuro(r.testo)}»</blockquote>
-          <p>${sicuro(r.nome)}${r.prodotto ? " · " + sicuro(r.prodotto) : ""}</p>
-        </div>
-      </article>`).join("")
-    : `<div class="recensioni-invito rivela">
+  const invito = `<div class="recensioni-invito rivela">
         <p class="grande">Hai già una nostra creazione?</p>
         <p>Mandaci una foto su Instagram taggando @intrecciadue: ci piacerebbe moltissimo mostrarla qui.</p>
         <a class="bottone bottone-chiaro" href="https://www.instagram.com/intrecciadue" target="_blank" rel="noopener">Mandaci la tua foto</a>
       </div>`;
+  $("#recensioniGriglia").innerHTML = rec.map((r, i) => `
+      <article class="recensione rivela" style="--ritardo:${(i % 3) * 0.1}s">
+        ${r.foto ? `<img src="${sicuro(r.foto)}" alt="${sicuro(r.prodotto || "")} di ${sicuro(r.nome)}" loading="lazy">` : ""}
+        <div class="recensione-testo">
+          ${r.testo ? `<blockquote>«${sicuro(r.testo)}»</blockquote>` : ""}
+          <p>${sicuro(r.nome)}${r.prodotto ? " · " + sicuro(r.prodotto) : ""}</p>
+        </div>
+      </article>`).join("") + invito;
 
   /* ---------- Velo e blocco dello scorrimento ---------- */
   function mostra(el, velo) {
