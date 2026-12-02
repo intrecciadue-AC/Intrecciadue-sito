@@ -142,8 +142,13 @@ window.CATALOGO = {
        - "pronta: true": compare "Disponibilità limitata", senza numeri.
        - quando un tipo finisce si toglie dall'elenco (la foto resta in img/ se torna disponibile).
          In alternativa "esaurita: true" lo lascia visibile con la scritta "Esaurita". */
+    { id: "natale-ghirlanda-grande",            nome: "Ghirlanda grande bianca con pon pon", categoria: "natale", foto: "img/natale-ghirlanda-grande.jpg", coloreFisso: true, pronta: true,
+      descrizione: "Ghirlanda da decorazione per porta o parete, 26 cm di diametro.",
+      misure: [ { nome: "26 cm di diametro" } ], tinta: ["#F7F0E8", "#B0263A"] },
     { id: "natale-ghirlanda", nome: "Ghirlanda renna",                 categoria: "natale", foto: "img/natale-ghirlanda.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#F1E2D2", "#7A5236"] },
+    { id: "natale-ghirlanda-pon-pon",           nome: "Ghirlanda bianca con pon pon",   categoria: "natale", foto: "img/natale-ghirlanda-pon-pon-2.jpg", coloreFisso: true, pronta: true,
+      misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#B0263A"] },
     { id: "natale-ghirlanda-bianca-bordeaux",   nome: "Ghirlanda bianca e bordeaux",    categoria: "natale", foto: "img/natale-ghirlanda-bianca-bordeaux.jpg", coloreFisso: true, pronta: true,
       misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#6E1F2E"] },
     { id: "natale-ghirlanda-intrecciata",       nome: "Ghirlanda bordeaux e verde",     categoria: "natale", foto: "img/natale-ghirlanda-rossa-verde.jpg", coloreFisso: true, pronta: true,
