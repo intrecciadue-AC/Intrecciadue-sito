@@ -31,6 +31,24 @@
     return esaurito(p) ? "Esaurita" : "Disponibilità limitata";
   }
 
+  /* Borse: ordini su misura fino a C.fineOrdiniSuMisura (compreso); dopo si ordinano solo i pezzi pronti ("pronte" in prodotti.js) */
+  const suMisuraAperta = () => !C.fineOrdiniSuMisura || new Date() <= new Date(C.fineOrdiniSuMisura + "T23:59:59");
+  const conPronte = (p) => Array.isArray(p.pronte) && p.pronte.length > 0;
+  const regolaBorse = (p) => p.categoria === "borse";
+  const terminata = (p) => regolaBorse(p) && !suMisuraAperta() && !conPronte(p);
+  const dataFine = () => {
+    const d = new Date(C.fineOrdiniSuMisura + "T12:00:00");
+    return d.getDate() + " " + ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][d.getMonth()];
+  };
+  function statoBorsa(p) {
+    if (!regolaBorse(p)) return "";
+    if (terminata(p)) return `<p class="prodotto-stato terminata">Disponibilità terminata fino a Natale</p>`;
+    const righe = [];
+    if (conPronte(p)) righe.push(`<p class="prodotto-stato pronte">Pronte subito: ${p.pronte.length}</p>`);
+    if (suMisuraAperta()) righe.push(`<p class="prodotto-stato">Su misura fino al${C.fineOrdiniSuMisura.slice(8) === "08" || C.fineOrdiniSuMisura.slice(8) === "11" ? "l'" : " "}${dataFine()}</p>`);
+    return righe.join("");
+  }
+
   /* ---------- Vetrina ---------- */
   const griglia = $("#griglia");
   const filtri = $("#filtri");
@@ -53,6 +71,7 @@
         <div class="prodotto-figura">${figura(p, true)}</div>
         <div>
           <div class="prodotto-nome">${sicuro(p.nome)}</div>
+          ${statoBorsa(p)}
         </div>
       </button>`).join("");
   }
@@ -66,7 +85,10 @@
   });
   griglia.addEventListener("click", (e) => {
     const b = e.target.closest(".prodotto");
-    if (b) apriScheda(b.dataset.id, b);
+    if (!b) return;
+    const p = C.prodotti.find((x) => x.id === b.dataset.id);
+    if (p && terminata(p)) { avviso(p.nome + ": disponibilità terminata fino a Natale"); return; }
+    apriScheda(b.dataset.id, b);
   });
 
   /* ---------- Natale ---------- */
@@ -147,6 +169,16 @@
     $("#schedaTitolo").textContent = p.nome;
 
     let html = p.descrizione ? `<p class="scheda-descrizione">${sicuro(p.descrizione)}</p>` : "";
+    const aperta = !regolaBorse(p) || suMisuraAperta();
+    if (regolaBorse(p) && conPronte(p)) {
+      html += gruppo("Pronte subito", `<div class="scelte scelte-pronte">${p.pronte.map((x, i) => `
+        <label class="scelta"><input type="radio" name="pronta" value="${i}" ${!aperta && i === 0 ? "checked" : ""}><span>${sicuro(x.colore)}${x.misura ? " · " + sicuro(x.misura) : ""}</span></label>`).join("")}
+        ${aperta ? `<label class="scelta"><input type="radio" name="pronta" value="" checked><span>Su misura, nel colore che vuoi</span></label>` : ""}</div>
+        ${aperta ? `<p class="nota-scheda">Gli ordini su misura si accettano fino al${C.fineOrdiniSuMisura.slice(8) === "08" || C.fineOrdiniSuMisura.slice(8) === "11" ? "l'" : " "}${dataFine()}.</p>` : `<p class="nota-scheda">Fino a Natale si possono ordinare solo le borse già pronte.</p>`}`);
+    } else if (regolaBorse(p) && aperta) {
+      html += `<p class="nota-scheda">Gli ordini su misura si accettano fino al${C.fineOrdiniSuMisura.slice(8) === "08" || C.fineOrdiniSuMisura.slice(8) === "11" ? "l'" : " "}${dataFine()}.</p>`;
+    }
+    html += `<div id="opzioniSuMisura">`;
     if (p.misure.length > 1 || p.misure[0].nome) {
       html += gruppo("Misura", `<div class="scelte">${p.misure.map((m, i) => `
         <label class="scelta"><input type="radio" name="misura" value="${i}" ${i === 0 ? "checked" : ""}><span>${sicuro(m.nome)}</span></label>`).join("")}</div>`);
@@ -170,6 +202,7 @@
         <label class="scelta"><input type="checkbox" name="extra" value="bicolor"><span>Bicolore${x.sovrapprezzo ? " " + SOVRAPPREZZO : ""}</span></label></div>
         <div id="secondoColore" hidden><p class="nome-colore" style="margin-top:14px">Secondo colore</p>${campioni("colore2")}</div>`);
     }
+    html += `</div>`;
     if (p.domanda) {
       html += gruppo("Dettagli", `<input type="text" class="campo-testo" id="testoDomanda" maxlength="80" placeholder="${sicuro(p.domanda)}">`);
     }
@@ -200,8 +233,15 @@
       <label class="campione" title="${c.nome}"><input type="radio" name="${nome}" value="${c.nome}" ${nome === "colore" && i === 0 ? "checked" : ""} aria-label="${c.nome}"><span style="--col:${c.hex}"></span></label>`).join("")}</div>
       ${nome === "colore" ? `<p class="nome-colore" id="nomeColore">${elenco[0].nome}</p>` : ""}`;
   }
+  function prontaScelta() {
+    const p = prodottoAperto;
+    const v = ($('input[name="pronta"]:checked', scheda) || {}).value;
+    return p && conPronte(p) && v !== undefined && v !== "" ? p.pronte[+v] : null;
+  }
   function sceltaCorrente() {
     const p = prodottoAperto;
+    const pr = prontaScelta();
+    if (pr) return { sovrapprezzo: false, dettagli: ["Pronta: " + pr.colore + (pr.misura ? " · " + pr.misura : "")] };
     const misura = p.misure[+(($('input[name="misura"]:checked', scheda) || {}).value || 0)];
     const colore = ($('input[name="colore"]:checked', scheda) || {}).value || coloriDi(p)[0].nome;
     let sovrapprezzo = false;
@@ -234,6 +274,9 @@
   function aggiornaPrezzoScheda() {
     if (!prodottoAperto) return;
     const s = sceltaCorrente();
+    const suMisura = $("#opzioniSuMisura");
+    if (suMisura) suMisura.hidden = !!prontaScelta();
+    if (prontaScelta() && quantitaScheda > 1) { quantitaScheda = 1; $("#quantitaScheda").textContent = 1; }
     $("#schedaPrezzo").textContent = s.sovrapprezzo
       ? "Con le scelte aggiunte il prezzo aumenta: te lo diciamo noi quando ci scrivi."
       : "Aggiungilo alla richiesta: ti rispondiamo noi con il prezzo.";
@@ -256,7 +299,7 @@
   $("#schedaOpzioni").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-q]");
     if (!b) return;
-    const massimo = 99;
+    const massimo = prontaScelta() ? 1 : 99;
     quantitaScheda = Math.max(1, Math.min(massimo, quantitaScheda + (b.dataset.q === "piu" ? 1 : -1)));
     $("#quantitaScheda").textContent = quantitaScheda;
   });

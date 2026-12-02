@@ -9,6 +9,10 @@
    ========================================================================== */
 
 window.CATALOGO = {
+  /* Borse: ultimo giorno per gli ordini su misura (anno-mese-giorno). Dal giorno dopo
+     si ordinano solo le borse "pronte"; le altre mostrano "Disponibilità terminata fino a Natale".
+     "pronte": un elemento per ogni borsa già fatta (misura e colore); quando una si vende, togliere la sua voce. */
+  fineOrdiniSuMisura: "2026-12-08",
 
   categorie: [
     { id: "borse",    nome: "Borse",               intro: "Le nostre creazioni più golose: ogni borsa nasce punto dopo punto, nel colore e nei dettagli che scegli tu." },
@@ -62,12 +66,15 @@ window.CATALOGO = {
      - tinta: i due colori dello sfondo provvisorio finché non c'è la foto */
   prodotti: [
     { id: "confetto",   nome: "Confetto Bag",   categoria: "borse", foto: "img/confetto.jpg", personalizzabile: true,
+      pronte: [ { misura: "Clutch media · 21 cm", colore: "Verde, foderata" }, { misura: "Clutch media · 21 cm", colore: "Grigia" } ],
       misure: [ { nome: "Clutch media · 21 cm" }, { nome: "Clutch grande · 25,5 cm" } ],
       tinta: ["#F6E7E4", "#E9B7BD"] },
     { id: "bonbon",     nome: "Bonbon Bag",     categoria: "borse", foto: "img/bonbon.jpg", personalizzabile: true,
+      pronte: [ { misura: "25 cm", colore: "Grigia" } ],
       misure: [ { nome: "25 cm" } ],
       tinta: ["#F3E1D6", "#D9A79A"] },
     { id: "tavoletta",  nome: "Tavoletta Bag",  categoria: "borse", foto: "img/tavoletta.jpg", personalizzabile: true,
+      pronte: [ { misura: "20 cm", colore: "Bianca e grigia" }, { misura: "20 cm", colore: "Bianca e blu brillantinato" }, { misura: "30 cm", colore: "Nera con filo brillantinato" } ],
       misure: [ { nome: "20 cm" }, { nome: "30 cm" } ],
       tinta: ["#EADBCF", "#7A5236"] },
     { id: "cassata",    nome: "Cassata Bag",    categoria: "borse", foto: "img/cassata.jpg", personalizzabile: true,
@@ -77,24 +84,28 @@ window.CATALOGO = {
       misure: [ { nome: "19 cm" } ],
       tinta: ["#F6DDE1", "#C2455E"] },
     { id: "tortellino", nome: "Tortellino Bag", categoria: "borse", foto: "img/tortellino.jpg", personalizzabile: true,
+      pronte: [ { misura: "25 cm", colore: "Verde" } ],
       misure: [ { nome: "25 cm" } ],
       tinta: ["#F7EBD3", "#E2B86B"] },
     { id: "amarena",    nome: "Amarena Bag",    categoria: "borse", foto: "img/amarena.jpg", personalizzabile: true,
       misure: [ { nome: "28 cm" } ],
       tinta: ["#F2DADF", "#6E1F2E"] },
     { id: "confetto-pelle", nome: "Confetto in pelle", categoria: "borse", foto: "img/confetto-pelle-2.jpg", personalizzabile: true, soloPelle: true,
+      pronte: [ { misura: "24 cm", colore: "Rosa" }, { misura: "24 cm", colore: "Rosa, foderata" }, { misura: "chiusura a molla 19 cm", colore: "Noce" } ],
       misure: [ { nome: "24 cm" } ],
       tinta: ["#EFE2D6", "#8A5A44"] },
     { id: "mezzaluna",  nome: "Mezzaluna Bag",  categoria: "borse", foto: "img/mezzaluna.jpg", personalizzabile: true,
+      pronte: [ { misura: "", colore: "Blu brillantinato, in cordino" }, { misura: "", colore: "Blu notte e bianco, in fettuccia, manico regolabile" } ],
       misure: [ { nome: "Taglia unica" } ],
       /* colori in più solo per questa borsa */
       coloriExtra: [ { nome: "Verde", hex: "#3F6B45" }, { nome: "Blu", hex: "#1F3A68" } ],
       tinta: ["#F1E9DD", "#C9A989"] },
     { id: "sfoglia",    nome: "Sfoglia Bag",    categoria: "borse", foto: "img/sfoglia.jpg", personalizzabile: true,
+      pronte: [ { misura: "", colore: "Bordeaux" } ],
       misure: [ { nome: "Taglia unica" } ],
       /* cordini disponibili solo in questi colori.
-         Bordeaux: c'è solo la borsa già pronta della foto; togliere questa voce quando è venduta */
-      coloriSolo: [ { nome: "Bordeaux · pronta, come in foto", hex: "#5E2430" }, { nome: "Marrone", hex: "#6B4A33" }, { nome: "Blu brillantinato", hex: "#1F2A4D" }, { nome: "Verde brillantinato", hex: "#2F5A3E" } ],
+         La bordeaux della foto è tra le "pronte". */
+      coloriSolo: [ { nome: "Marrone", hex: "#6B4A33" }, { nome: "Blu brillantinato", hex: "#1F2A4D" }, { nome: "Verde brillantinato", hex: "#2F5A3E" } ],
       tinta: ["#F2DADF", "#5E2430"] },
 
     { id: "laccio-polso",     nome: "Laccio da polso",               categoria: "telefono", foto: "img/laccio-polso.jpg",
