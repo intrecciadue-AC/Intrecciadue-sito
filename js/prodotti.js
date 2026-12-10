@@ -195,7 +195,7 @@ window.CATALOGO = {
       descrizione: "Il ciondolo cambia da ghirlanda a ghirlanda: quello in foto è un esempio.", 
       misure: [ { nome: "" } ], tinta: ["#E6EAF2", "#1F2A4D"] },
     { id: "natale-cuore",                       nome: "Ghirlanda a cuore",categoria: "natale", foto: "img/natale-cuore-iniziale.jpg", coloreFisso: true, pronta: true, nota: "All'uncinetto · pronta · venduta singola",
-      descrizione: "Si può personalizzare con un'iniziale, come quella in foto.", domanda: "Iniziale da applicare (facoltativa)",
+      descrizione: "Si può personalizzare con un'iniziale.", domanda: "Iniziale da applicare (facoltativa)",
       misure: [ { nome: "" } ], tinta: ["#F7F0E8", "#5A3A30"] }
   ]
 
