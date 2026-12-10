@@ -15,4 +15,5 @@ window.RECENSIONI = [
   { nome: "Federica", prodotto: "Confetto Bag blu brillantinata", foto: "img/recensioni/federica.jpg" },
   { nome: "Anna", prodotto: "Tortellino Bag bordeaux", foto: "img/recensioni/anna.jpg" },
   { nome: "Letizia", prodotto: "Lampone Bag noce con portachiavi fiocco bianco", foto: "img/recensioni/letizia.jpg" },
+  { nome: "Emily", prodotto: "Bonbon Bag verde bosco con perle", foto: "img/recensioni/emily.jpg" },
 ];
