@@ -96,8 +96,15 @@ window.CATALOGO = {
       tinta: ["#F1E9DD", "#C9A989"] },
     { id: "sfoglia",    nome: "Sfoglia Bag",    categoria: "borse", foto: "img/sfoglia.jpg", personalizzabile: true,
       misure: [ { nome: "Taglia unica" } ],
-      /* cordini disponibili solo in questi colori. */
-      coloriSolo: [ { nome: "Marrone", hex: "#6B4A33" }, { nome: "Blu brillantinato", hex: "#1F2A4D" }, { nome: "Verde brillantinato", hex: "#2F5A3E" } ],
+      /* materialiSolo: i materiali di questo prodotto (al posto di quelli soliti).
+         Con "coloreLibero: true" la cliente scrive il colore invece di sceglierlo; "nota" è la frase mostrata lì.
+         coloriSolo vale per il cordino. */
+      coloriSolo: [ { nome: "Verde brillantinato", hex: "#2F5A3E" }, { nome: "Blu brillantinato", hex: "#1F2A4D" } ],
+      materialiSolo: [
+        { nome: "Cordino" },
+        { nome: "Fettuccia", coloreLibero: true, nota: "Scrivici il colore che desideri: ti diremo se è possibile o disponibile al momento." },
+        { nome: "Pelle", sovrapprezzo: true, coloreLibero: true, nota: "Al momento non abbiamo colori disponibili in pelle, ma possiamo ordinarla: scrivici il colore che desideri." }
+      ],
       tinta: ["#F2DADF", "#5E2430"] },
 
     { id: "laccio-polso",     nome: "Laccio da polso",               categoria: "telefono", foto: "img/laccio-polso.jpg",
@@ -114,6 +121,10 @@ window.CATALOGO = {
     { id: "porta-airpods",    nome: "Porta AirPods",                 categoria: "telefono", foto: "img/porta-airpods.jpg",
       misure: [ { nome: "" } ],  tinta: ["#F5ECE4", "#D9A79A"] },
 
+    /* "ultimo: true": un solo pezzo, compare "Ultimo pezzo rimasto". Quando si vende, togliere la voce. */
+    { id: "cestino-porta-oggetti", nome: "Cestino porta oggetti", categoria: "piccoli", foto: "img/cestino-porta-oggetti.jpg", coloreFisso: true, ultimo: true,
+      descrizione: "Uno svuotatasche in cordino marrone per chiavi e piccoli oggetti, da tenere all'ingresso. È già pronto.",
+      misure: [ { nome: "" } ],  tinta: ["#EFE2D6", "#3E2A22"] },
     { id: "portachiavi",  nome: "Portachiavi con decoro", categoria: "piccoli", foto: "img/portachiavi.jpg",
       misure: [ { nome: "" } ],  tinta: ["#F6E7E4", "#C2455E"] },
     { id: "fiocco",       nome: "Portachiavi fiocco",     categoria: "piccoli", foto: "img/fiocco.jpg",

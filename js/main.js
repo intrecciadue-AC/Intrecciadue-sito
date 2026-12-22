@@ -41,6 +41,7 @@
     return d.getDate() + " " + ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][d.getMonth()];
   };
   function statoBorsa(p) {
+    if (p.ultimo) return `<p class="prodotto-stato pronte">Ultimo pezzo rimasto</p>`;
     if (!regolaBorse(p)) return "";
     if (terminata(p)) return `<p class="prodotto-stato terminata">Disponibilità terminata fino a Natale</p>`;
     const righe = [];
@@ -93,7 +94,8 @@
 
   /* ---------- Natale ---------- */
   const grigliaNatale = $("#nataleGriglia");
-  grigliaNatale.innerHTML = C.prodotti.filter((p) => p.categoria === "natale").map((d, i) => `
+  /* la sezione Natale può mancare dalla pagina (fuori stagione) */
+  if (grigliaNatale) grigliaNatale.innerHTML = C.prodotti.filter((p) => p.categoria === "natale").map((d, i) => `
     <button class="decorazione rivela" data-id="${d.id}" style="--ritardo:${i * 0.1}s" aria-label="${sicuro(d.nome)}: scegli e aggiungi alla richiesta">
       <div class="prodotto-figura">${figura(d, false)}</div>
       <h3>${sicuro(d.nome)}</h3>
@@ -101,7 +103,7 @@
       ${limitato(d) ? `<p class="decorazione-disponibili${esaurito(d) ? " esaurita" : ""}">${testoDisponibili(d)}</p>` : ""}
       <span class="decorazione-scegli">${esaurito(d) ? "Esaurita" : "Scegli"}</span>
     </button>`).join("");
-  grigliaNatale.addEventListener("click", (e) => {
+  if (grigliaNatale) grigliaNatale.addEventListener("click", (e) => {
     const b = e.target.closest(".decorazione");
     if (!b) return;
     const d = C.prodotti.find((x) => x.id === b.dataset.id);
@@ -183,10 +185,17 @@
       html += gruppo("Misura", `<div class="scelte">${p.misure.map((m, i) => `
         <label class="scelta"><input type="radio" name="misura" value="${i}" ${i === 0 ? "checked" : ""}><span>${sicuro(m.nome)}</span></label>`).join("")}</div>`);
     }
-    if (p.coloreFisso) html += gruppo("Colore", `<p class="nome-colore">Come in foto${limitato(p) ? " · " + testoDisponibili(p).toLowerCase() : ""}</p>`);
+    if (p.materialiSolo) {
+      html += gruppo("Materiale", `<div class="scelte">${p.materialiSolo.map((m, i) => `
+        <label class="scelta"><input type="radio" name="materiale" value="${i}" ${i === 0 ? "checked" : ""}><span>${m.nome}${m.sovrapprezzo ? " " + SOVRAPPREZZO : ""}</span></label>`).join("")}</div>`);
+      html += gruppo("Colore", `<div id="coloreCampioni">${campioni("colore")}</div>
+        <div id="coloreScritto" hidden><p class="nome-colore" id="notaColore"></p>
+        <input type="text" class="campo-testo" id="testoColore" maxlength="60" placeholder="Che colore desideri?" aria-label="Che colore desideri?"></div>`);
+    }
+    else if (p.coloreFisso) html += gruppo("Colore", `<p class="nome-colore">Come in foto${p.ultimo ? " · ultimo pezzo rimasto" : limitato(p) ? " · " + testoDisponibili(p).toLowerCase() : ""}</p>`);
     else html += gruppo("Colore", campioni("colore"));
     if (p.personalizzabile) {
-      if (!p.soloPelle) {
+      if (!p.soloPelle && !p.materialiSolo) {
         html += gruppo("Materiale", `<div class="scelte">${C.materiali.map((m, i) => `
           <label class="scelta"><input type="radio" name="materiale" value="${i}" ${i === 0 ? "checked" : ""}><span>${m.nome}${m.sovrapprezzo ? " " + SOVRAPPREZZO : ""}</span></label>`).join("")}</div>`);
       }
@@ -238,6 +247,11 @@
     const v = ($('input[name="pronta"]:checked', scheda) || {}).value;
     return p && conPronte(p) && v !== undefined && v !== "" ? p.pronte[+v] : null;
   }
+  /* materiale scelto, solo per i prodotti con "materialiSolo" */
+  function materialeSolo() {
+    const p = prodottoAperto;
+    return p && p.materialiSolo ? p.materialiSolo[+(($('input[name="materiale"]:checked', scheda) || {}).value || 0)] : null;
+  }
   function sceltaCorrente() {
     const p = prodottoAperto;
     const pr = prontaScelta();
@@ -247,9 +261,12 @@
     let sovrapprezzo = false;
     const dettagli = [];
     if (misura.nome) dettagli.push(misura.nome);
-    dettagli.push(p.coloreFisso ? "Come in foto" : "Colore: " + colore);
+    const ms = materialeSolo();
+    if (ms) { dettagli.push(ms.nome); if (ms.sovrapprezzo) sovrapprezzo = true; }
+    if (ms && ms.coloreLibero) dettagli.push("Colore: " + (($("#testoColore").value || "").trim() || "da concordare"));
+    else dettagli.push(p.coloreFisso ? "Come in foto" : "Colore: " + colore);
     if (p.personalizzabile || p.bicolore) {
-      if (!p.personalizzabile) {}
+      if (!p.personalizzabile || ms) {}
       else if (p.soloPelle) dettagli.push("Pelle");
       else {
         const mat = C.materiali[+(($('input[name="materiale"]:checked', scheda) || {}).value || 0)];
@@ -260,7 +277,7 @@
         if (x.sovrapprezzo) sovrapprezzo = true;
         if (x.id === "bicolor") {
           const c2 = ($('input[name="colore2"]:checked', scheda) || {}).value;
-          dettagli.push("Bicolore" + (c2 ? " con " + c2 : ""));
+          dettagli.push("Bicolore" + (c2 && !(ms && ms.coloreLibero) ? " con " + c2 : ""));
         } else if (x.id === "iniziali") {
           const t = ($("#testoIniziali").value || "").trim();
           dettagli.push("Iniziali" + (t ? " " + t : ""));
@@ -290,7 +307,14 @@
       anteprima.style.setProperty("--t1", "#E6D8CA");
     }
     const bic = $('input[name="extra"][value="bicolor"]', scheda);
-    if (bic) $("#secondoColore").hidden = !bic.checked;
+    const ms = materialeSolo(), libero = !!(ms && ms.coloreLibero);
+    if (ms) {
+      $("#coloreCampioni").hidden = libero;
+      $("#coloreScritto").hidden = !libero;
+      $("#notaColore").textContent = ms.nota || "";
+      $("#testoColore").placeholder = bic && bic.checked ? "Quali due colori desideri?" : "Che colore desideri?";
+    }
+    if (bic) $("#secondoColore").hidden = !bic.checked || libero;
     const ini = $('input[name="extra"][value="iniziali"]', scheda);
     if (ini) $("#testoIniziali").hidden = !ini.checked;
   }
@@ -299,7 +323,7 @@
   $("#schedaOpzioni").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-q]");
     if (!b) return;
-    const massimo = prontaScelta() ? 1 : 99;
+    const massimo = prontaScelta() || (prodottoAperto && prodottoAperto.ultimo) ? 1 : 99;
     quantitaScheda = Math.max(1, Math.min(massimo, quantitaScheda + (b.dataset.q === "piu" ? 1 : -1)));
     $("#quantitaScheda").textContent = quantitaScheda;
   });
@@ -323,7 +347,7 @@
     const s = sceltaCorrente();
     const chiave = p.id + "|" + s.dettagli.join("|");
     const esistente = carrello.find((v) => v.chiave === chiave);
-    if (esistente) esistente.quantita += quantitaScheda;
+    if (esistente) esistente.quantita = p.ultimo ? 1 : esistente.quantita + quantitaScheda;
     if (!esistente) carrello.push({ chiave, id: p.id, nome: p.nome, dettagli: s.dettagli, quantita: quantitaScheda });
     salvaCarrello();
     disegnaCarrello(true);
@@ -374,7 +398,7 @@
     if (!b) return;
     const v = carrello[+b.dataset.i];
     const prodottoRiga = C.prodotti.find((x) => x.id === v.id);
-    if (b.dataset.azione === "piu" && !(prodottoRiga && esaurito(prodottoRiga))) v.quantita++;
+    if (b.dataset.azione === "piu" && !(prodottoRiga && (esaurito(prodottoRiga) || prodottoRiga.ultimo))) v.quantita++;
     if (b.dataset.azione === "meno") v.quantita--;
     if (b.dataset.azione === "togli" || v.quantita < 1) carrello.splice(+b.dataset.i, 1);
     salvaCarrello();
