@@ -342,7 +342,7 @@ section > * { max-width: var(--larghezza); margin-inline: auto; }
 .evento-data .giorno { font-family: var(--serif); font-size: 3.6rem; }
 .evento-data .mese { font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; margin-top: 4px; }
 .evento-data .anno { font-size: .76rem; letter-spacing: .18em; opacity: .7; margin-top: 4px; }
-.evento h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.evento h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px; }
 .luogo { font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; color: var(--bordeaux-chiaro); margin: 8px 0 12px; }
 .evento-info p:last-child { margin: 0; color: var(--testo-tenue); }
 .evento-nota { text-align: center; margin-top: 32px; color: var(--testo-tenue); }

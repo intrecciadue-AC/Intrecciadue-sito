@@ -44,8 +44,8 @@
     if (!regolaBorse(p)) return "";
     if (terminata(p)) return `<p class="prodotto-stato terminata">Disponibilità terminata fino a Natale</p>`;
     const righe = [];
-    if (conPronte(p)) righe.push(`<p class="prodotto-stato pronte">Pronte subito: ${p.pronte.length}</p>`);
-    if (suMisuraAperta()) righe.push(`<p class="prodotto-stato">Su misura fino al${C.fineOrdiniSuMisura.slice(8) === "08" || C.fineOrdiniSuMisura.slice(8) === "11" ? "l'" : " "}${dataFine()}</p>`);
+    if (conPronte(p)) righe.push(`<p class="prodotto-stato pronte">Pronta subito</p>`);
+    if (C.fineOrdiniSuMisura && suMisuraAperta()) righe.push(`<p class="prodotto-stato">Su misura fino al${C.fineOrdiniSuMisura.slice(8) === "08" || C.fineOrdiniSuMisura.slice(8) === "11" ? "l'" : " "}${dataFine()}</p>`);
     return righe.join("");
   }
 
@@ -175,7 +175,7 @@
         <label class="scelta"><input type="radio" name="pronta" value="${i}" ${!aperta && i === 0 ? "checked" : ""}><span>${sicuro(x.colore)}${x.misura ? " · " + sicuro(x.misura) : ""}</span></label>`).join("")}
         ${aperta ? `<label class="scelta"><input type="radio" name="pronta" value="" checked><span>Su misura, nel colore che vuoi</span></label>` : ""}</div>
         ${aperta ? `<p class="nota-scheda">Gli ordini su misura si accettano fino al${C.fineOrdiniSuMisura.slice(8) === "08" || C.fineOrdiniSuMisura.slice(8) === "11" ? "l'" : " "}${dataFine()}.</p>` : `<p class="nota-scheda">Fino a Natale si possono ordinare solo le borse già pronte.</p>`}`);
-    } else if (regolaBorse(p) && aperta) {
+    } else if (C.fineOrdiniSuMisura && regolaBorse(p) && aperta) {
       html += `<p class="nota-scheda">Gli ordini su misura si accettano fino al${C.fineOrdiniSuMisura.slice(8) === "08" || C.fineOrdiniSuMisura.slice(8) === "11" ? "l'" : " "}${dataFine()}.</p>`;
     }
     html += `<div id="opzioniSuMisura">`;
