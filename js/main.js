@@ -92,6 +92,10 @@
     apriScheda(b.dataset.id, b);
   });
 
+  /* ---------- Parti stagionali ----------
+     Gli elementi con data-fino="anno-mese-giorno" si vedono fino a quel giorno compreso. */
+  $$("[data-fino]").forEach((el) => { el.hidden = new Date() > new Date(el.dataset.fino + "T23:59:59"); });
+
   /* ---------- Natale ---------- */
   const grigliaNatale = $("#nataleGriglia");
   /* la sezione Natale può mancare dalla pagina (fuori stagione) */
