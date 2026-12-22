@@ -103,7 +103,7 @@ window.CATALOGO = {
       materialiSolo: [
         { nome: "Cordino" },
         { nome: "Fettuccia", coloreLibero: true, nota: "Scrivici il colore che desideri: ti diremo se è possibile o disponibile al momento." },
-        { nome: "Pelle", sovrapprezzo: true, coloreLibero: true, nota: "Al momento non abbiamo colori disponibili in pelle, ma possiamo ordinarla: scrivici il colore che desideri." }
+        { nome: "Pelle", sovrapprezzo: true, coloreLibero: true, nota: "Scrivici il colore che desideri: ti diremo se è possibile o disponibile al momento." }
       ],
       tinta: ["#F2DADF", "#5E2430"] },
 
